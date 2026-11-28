@@ -77,36 +77,36 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "c602fe0a589a7e661efe0b94b6b54f96881c0030",
+   "commit": "84ff6a85d78ce3cd190a821054e3b9ae02247d67",
    "artifacts": {
     "mod": {
      "sha256": "6bddf095759ed671bc2e23a47b213ba1c855d1608601bf114685bc6aded839ef",
      "file": "orthlib-0.5.0-dev.jar",
-     "glob": "build/libs/orthlib-*-dev.jar",
+     "glob": "build/publication/mod/*.jar",
      "check": "root"
     },
     "mcp": {
      "sha256": "bcfb7751fc8e920752d222a1e1bd1023b9caea948b66e4ee4a9ade73f01d97f7",
      "file": "orthlib-0.5.0-dev-mcp.jar",
-     "glob": "build/libs/orthlib-*-dev-mcp.jar",
+     "glob": "build/publication/mcp/*.jar",
      "check": "root"
     },
     "sources": {
      "sha256": "dbd4b60351b87ed73511c1a64173781a0482d607ca51a9481cb21249f7d1b6b8",
      "file": "orthlib-0.5.0-dev-sources.jar",
-     "glob": "build/libs/orthlib-*-dev-sources.jar",
+     "glob": "build/publication/sources/*.jar",
      "check": "root"
     },
     "pom": {
      "sha256": "d6d70ccbac2f1a815c0e721bc4f61d81c627d7389418f317c5debd01d0b56256",
      "file": "pom-default.xml",
-     "glob": "build/publications/orthlib/pom-default.xml",
+     "glob": "build/publication/pom/pom-default.xml",
      "check": "root"
     },
     "mixinkit": {
      "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
      "file": "orthlib-mixinkit-0.5.0-dev.jar",
-     "glob": "mixinkit/build/libs/orthlib-mixinkit-*-dev.jar",
+     "glob": "build/publication/mixinkit/*.jar",
      "check": "root"
     }
    }
