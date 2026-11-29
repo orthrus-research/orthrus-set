@@ -3,7 +3,7 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "dd1614e27ae5ef1505a9605639e2364356b5ea1d",
+   "commit": "288a8f98edac9e24e623dce72f6eb9fbb085800b",
    "artifacts": {
     "mod": {
      "sha256": "b81abdbd0ef6852e24cb3d32ebb99d3e6509586c2597d8d750144ff808188296",
