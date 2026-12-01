@@ -2,21 +2,28 @@ package set;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import javax.inject.Inject;
 import org.gradle.api.GradleException;
 import org.gradle.api.Plugin;
 import org.gradle.api.initialization.Settings;
 import org.gradle.api.logging.Logger;
 import org.gradle.api.logging.Logging;
 import org.gradle.api.tasks.compile.JavaCompile;
+import org.gradle.jvm.toolchain.JavaToolchainResolverRegistry;
+import org.gradle.jvm.toolchain.JvmToolchainManagement;
 
 /**
  * set.base: the settings plugin every project's settings.gradle applies. It reads the set the build resolves, checks
  * the JDK against the set's platform, and gives every project an extension named {@code set} (set.jar, set.third,
  * set.since, set.platform) and a task setVerify, which every compile depends on and which re-hashes each Store file
- * the build was handed against set.json.
+ * the build was handed against set.json. It also lets Gradle download a toolchain the machine lacks from the JDK builds
+ * the platform names ({@link SetJdkResolver}).
  */
-public class SetBasePlugin implements Plugin<Settings> {
+public abstract class SetBasePlugin implements Plugin<Settings> {
     private static final Logger LOG = Logging.getLogger(SetBasePlugin.class);
+
+    @Inject
+    protected abstract JavaToolchainResolverRegistry getToolchainResolverRegistry();
 
     @Override
     public void apply(Settings settings) {
@@ -24,7 +31,7 @@ public class SetBasePlugin implements Plugin<Settings> {
         settings.getProviders().gradlePropertiesPrefixedBy("set.").get().forEach(properties::put);
         SetFile set;
         try {
-            set = SetFile.locate(settings.getSettingsDir(), properties);
+            set = SetFile.locate(settings.getSettingsDir(), properties, settings.getGradle().getGradleUserHomeDir());
         } catch (IllegalStateException | IllegalArgumentException e) {
             throw new GradleException(e.getMessage(), e);
         }
@@ -34,11 +41,18 @@ public class SetBasePlugin implements Plugin<Settings> {
                 .append(" (stand-in)"));
         LOG.lifecycle(said.toString());
         settings.getExtensions().add("set", new SetSettings(set));
+        SetJdkResolver.use(set.platform());
+        settings.getPlugins().apply("jvm-toolchain-management");
+        getToolchainResolverRegistry().register(SetJdkResolver.class);
+        settings.getToolchainManagement().getExtensions().configure(JvmToolchainManagement.class, jvm ->
+                jvm.getJavaRepositories().repository("set", repository ->
+                        repository.getResolverClass().set(SetJdkResolver.class)));
         settings.getGradle().beforeProject(project -> {
             SetExtension extension = project.getExtensions().create("set", SetExtension.class, project, set);
             var verify = project.getTasks().register("setVerify", SetVerify.class, task -> {
                 task.setDescription("Re-hashes each file this project took from the Store against set.json.");
                 task.getFiles().set(project.provider(extension::verified));
+                task.getThird().set(project.provider(extension::thirdFiles));
             });
             project.getTasks().withType(JavaCompile.class).configureEach(compile -> compile.dependsOn(verify));
         });

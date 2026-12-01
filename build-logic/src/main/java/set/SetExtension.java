@@ -11,9 +11,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.nio.file.StandardCopyOption;
+import java.util.HashSet;
+import java.util.Set;
 import javax.inject.Inject;
 import org.gradle.api.GradleException;
 import org.gradle.api.Project;
+import org.gradle.api.artifacts.Configuration;
 import org.gradle.api.file.FileCollection;
 import org.gradle.api.file.RegularFile;
 import org.gradle.api.provider.Provider;
@@ -27,6 +34,8 @@ public class SetExtension {
     private final Project project;
     private final SetFile set;
     private final Map<File, String> verified = new LinkedHashMap<>();
+    private final Map<String, String[]> thirdFiles = new LinkedHashMap<>();  // notation -> {sha256, what}
+    private final Set<String> thirdRepositories = new HashSet<>();
     private Provider<RegularFile> mixinMappings;
 
     @Inject
@@ -51,16 +60,23 @@ public class SetExtension {
                 String.valueOf(item.get("file"))));
     }
 
-    /** A third-party entry: module notation for a coordinate (published metadata keeps it), a Store file for a URL. */
+    /**
+     * A third-party entry: module notation for a coordinate (published metadata keeps it), a Store file for a URL. A
+     * coordinate's repository is declared for that module alone, and setVerify checks each of its recorded files (kind
+     * runtime: the module's JAR; any other kind: the JAR of that classifier) against its SHA-256 before any compile.
+     */
     @SuppressWarnings("unchecked")
     public Object third(String name) {
-        Object entry = set.table("third").get(name);
-        if (!(entry instanceof Map)) {
-            throw new GradleException("set " + set.shortRevision() + " has no third entry " + name);
-        }
-        Map<String, Object> third = (Map<String, Object>) entry;
+        Map<String, Object> third = thirdEntry(name);
         if (third.get("module") != null) {
-            return String.valueOf(third.get("module"));
+            String module = String.valueOf(third.get("module"));
+            declareRepository(name, module, third.get("repository"));
+            if (third.get("files") instanceof Map) {
+                ((Map<String, Object>) third.get("files")).forEach((kind, sha256) -> thirdFiles.put(
+                        "runtime".equals(kind) ? module + "@jar" : module + ":" + kind + "@jar",
+                        new String[] {String.valueOf(sha256), "third entry " + name + " (" + kind + ")"}));
+            }
+            return module;
         }
         return project.files(fromStore(name, String.valueOf(third.get("sha256")), String.valueOf(third.get("file"))));
     }
@@ -159,17 +175,68 @@ public class SetExtension {
         return verified;
     }
 
-    private File fromStore(String what, String sha256, String file) {
-        if (set.store == null) {
-            throw new GradleException("No Store for " + what + ": set set.store in your Gradle properties "
-                    + "(wb setup writes it), or run the build through Workbench");
+    /** Each recorded file of the third entries this project took, resolved, with "sha256 what" (setVerify reads it). */
+    Map<File, String> thirdFiles() {
+        Map<File, String> files = new LinkedHashMap<>();
+        thirdFiles.forEach((notation, expected) -> {
+            Configuration one = project.getConfigurations().detachedConfiguration(
+                    project.getDependencies().create(notation));
+            one.setTransitive(false);
+            files.put(one.getSingleFile(), expected[0] + " " + expected[1]);
+        });
+        return files;
+    }
+
+    private void declareRepository(String name, String module, Object repository) {
+        if (repository == null || !thirdRepositories.add(name)) {
+            return;
         }
-        File kept = new File(new File(new File(set.store, "files"), sha256), file);
-        if (!kept.isFile()) {
-            throw new GradleException("The Store has no " + file + " (" + what + ", " + sha256.substring(0, 12)
-                    + "): run wb work sync");
+        String[] parts = module.split(":");
+        project.getRepositories().maven(maven -> {
+            maven.setName("set third " + name);
+            maven.setUrl(String.valueOf(repository));
+            maven.content(content -> content.includeModule(parts[0], parts[1]));
+        });
+    }
+
+    private File fromStore(String what, String sha256, String file) {
+        File kept = set.store == null ? null : new File(new File(new File(set.store, "files"), sha256), file);
+        if (kept == null || !kept.isFile()) {
+            kept = fromMirror(what, sha256, file, kept == null ? "no Store" : "the Store has no " + file);
         }
         verified.put(kept, sha256);
+        return kept;
+    }
+
+    /** The file from the mirror's {@code files/<sha256>/<file>}, downloaded once into the Gradle user home and checked. */
+    private File fromMirror(String what, String sha256, String file, String why) {
+        File kept = new File(new File(set.files, sha256), file);
+        if (kept.isFile() && SetVerify.sha256(kept).equals(sha256)) {
+            return kept;
+        }
+        String short12 = sha256.substring(0, 12);
+        if (set.mirror == null) {
+            throw new GradleException(why + " for " + what + " (" + short12 + ") and there is no mirror: run wb "
+                    + "work sync, or pass -Pset.with.<project>=<its build>");
+        }
+        String url = set.mirror + (set.mirror.endsWith("/") ? "" : "/") + "files/" + sha256 + "/" + file;
+        try {
+            Files.createDirectories(kept.getParentFile().toPath());
+            Path part = Files.createTempFile(kept.getParentFile().toPath(), file, ".part");
+            try (InputStream in = URI.create(url).toURL().openStream()) {
+                Files.copy(in, part, StandardCopyOption.REPLACE_EXISTING);
+            }
+            String actual = SetVerify.sha256(part.toFile());
+            if (!actual.equals(sha256)) {
+                Files.deleteIfExists(part);
+                throw new GradleException(url + " is " + actual + ", not the " + sha256 + " the set names for " + what);
+            }
+            Files.move(part, kept.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new GradleException(why + " for " + what + " (" + short12 + "), and " + url + " cannot be read ("
+                    + e + "): run wb work sync, or pass -Pset.with.<project>=<its build>", e);
+        }
+        project.getLogger().lifecycle(what + " from " + url);
         return kept;
     }
 

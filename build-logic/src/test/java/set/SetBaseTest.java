@@ -8,6 +8,11 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import org.gradle.platform.Architecture;
+import org.gradle.platform.OperatingSystem;
 import org.gradle.testkit.runner.BuildResult;
 import org.gradle.testkit.runner.GradleRunner;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,7 +21,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 /**
  * set.base in a real build: a sibling's JAR from the Store, verified before compiling, a changed byte refused with
- * the fix; a stand-in folder in its place, one file only; and the platform's JDK major required.
+ * the fix; a stand-in folder in its place, one file only; and the platform's JDK major required. Where the set is (a
+ * relative -Pset.dir, a set.pin), a file the Store lacks from the mirror, a third entry's files checked, and the JDK
+ * builds offered to Gradle's toolchain download.
  */
 class SetBaseTest {
     @TempDir Path base;
@@ -81,6 +88,23 @@ class SetBaseTest {
         all[2] = "--stacktrace";
         System.arraycopy(args, 0, all, 3, args.length);
         return GradleRunner.create().withProjectDir(project.toFile()).withPluginClasspath().withArguments(all);
+    }
+
+    /**
+     * A Gradle user home of its own, outside the test's folder: TestKit's daemon keeps files in it open, which a
+     * temporary folder's clean-up would trip over on Windows.
+     */
+    static Path home() throws IOException {
+        return Files.createTempDirectory("home");
+    }
+
+    /** A build with only the arguments given, its Gradle user home at home. */
+    GradleRunner bare(Path home, String... args) {
+        String[] all = new String[args.length + 1];
+        all[0] = "--stacktrace";
+        System.arraycopy(args, 0, all, 1, args.length);
+        return GradleRunner.create().withProjectDir(project.toFile()).withPluginClasspath()
+                .withTestKitDir(home.toFile()).withArguments(all);
     }
 
     @Test
@@ -166,6 +190,88 @@ class SetBaseTest {
         assertTrue(ok.getOutput().contains("args=[-AmergeBehaviour=merge, -AoutTsrgFile=" + tsrg + "]"), ok.getOutput());
         assertTrue(ok.getOutput().contains("outputs=true"), ok.getOutput());
         assertTrue(project.resolve("build/generated/mixin").toFile().isDirectory(), ok.getOutput());
+    }
+
+    @Test
+    void aRelativeSetDirIsTheProjects() throws IOException {
+        BuildResult ok = bare(home(), "-Pset.dir=../set", "-Pset.store=" + store, "where").build();
+        assertTrue(ok.getOutput().contains("set (set)"), ok.getOutput());
+        assertTrue(ok.getOutput().contains("lib=lib-1.jar"), ok.getOutput());
+    }
+
+    @Test
+    void aPinNamesARevisionClonedIntoTheGradleUserHome() throws IOException {
+        Path home = home();
+        Path pinned = SetFile.pinnedDir(home.toFile(), "r1").toPath();
+        Files.createDirectories(pinned);
+        Files.copy(setDir.resolve("set.json"), pinned.resolve("set.json"));
+        write(project.resolve("set.pin"), "{\"set\": \"r1\", \"url\": \"https://example.invalid/set.git\"}\n");
+        BuildResult ok = bare(home, "-Pset.store=" + store, "where").build();
+        assertTrue(ok.getOutput().contains("set r1"), ok.getOutput());
+        assertTrue(ok.getOutput().contains("lib=lib-1.jar"), ok.getOutput());
+        Files.delete(project.resolve("set.pin"));
+        BuildResult none = bare(home, "where").buildAndFail();
+        assertTrue(none.getOutput().contains("No set for this folder: commit a set.pin"), none.getOutput());
+    }
+
+    @Test
+    void aFileTheStoreLacksComesFromTheMirrorCheckedByItsHash() throws IOException {
+        Path mirror = base.resolve("mirror");
+        writeBytes(mirror.resolve("files").resolve(digest).resolve("lib-1.jar"), jar("lib.txt"));
+        BuildResult ok = bare(home(), "-Pset.dir=" + setDir, "-Pset.mirror=" + mirror.toUri(),
+                "compileJava", "where").build();
+        assertTrue(ok.getOutput().contains("lib=lib-1.jar"), ok.getOutput());
+        assertTrue(ok.getOutput().contains("lib mod from " + mirror.toUri()), ok.getOutput());
+        writeBytes(mirror.resolve("files").resolve(digest).resolve("lib-1.jar"), jar("changed.txt"));
+        BuildResult refused = bare(home(), "-Pset.dir=" + setDir, "-Pset.mirror=" + mirror.toUri(),
+                "where").buildAndFail();
+        assertTrue(refused.getOutput().contains("not the " + digest), refused.getOutput());
+        BuildResult none = bare(home(), "-Pset.dir=" + setDir, "-Pset.mirror=", "where").buildAndFail();
+        assertTrue(none.getOutput().contains("no Store for lib mod"), none.getOutput());
+    }
+
+    @Test
+    void aThirdEntrysRecordedFilesAreCheckedBeforeCompiling() throws IOException {
+        Path repo = base.resolve("repo");
+        Path folder = repo.resolve("com/example/mui/3.1.6");
+        String mui = SetVerify.sha256(writeBytes(folder.resolve("mui-3.1.6.jar"), jar("mui.txt")).toFile());
+        write(folder.resolve("mui-3.1.6.pom"), "<project><modelVersion>4.0.0</modelVersion><groupId>com.example</groupId>"
+                + "<artifactId>mui</artifactId><version>3.1.6</version></project>\n");
+        String text = new String(Files.readAllBytes(setDir.resolve("set.json")), StandardCharsets.UTF_8);
+        String entry = "\"module\": \"com.example:mui:3.1.6\", \"repository\": \"" + repo.toUri() + "\", \"files\": {\"runtime\": \"";
+        write(setDir.resolve("set.json"), text.replace("\"module\": \"com.example:mui:3.1.6\", \"files\": {\"runtime\": \"", entry)
+                .replace("b".repeat(64), mui));
+        Files.write(project.resolve("build.gradle"), "dependencies { compileOnly set.third('mui') }\n"
+                .getBytes(StandardCharsets.UTF_8), java.nio.file.StandardOpenOption.APPEND);
+        BuildResult ok = runner("compileJava").build();
+        assertTrue(ok.getOutput().contains("BUILD SUCCESSFUL"), ok.getOutput());
+        String changed = new String(Files.readAllBytes(setDir.resolve("set.json")), StandardCharsets.UTF_8);
+        write(setDir.resolve("set.json"), changed.replace(mui, "e".repeat(64)));
+        BuildResult refused = runner("compileJava", "--rerun-tasks").buildAndFail();
+        assertTrue(refused.getOutput().contains("resolved for third entry mui (runtime)"), refused.getOutput());
+    }
+
+    @Test
+    void theJdkResolverOffersThePlatformsBuildsForX64() {
+        Map<String, Object> linux = new HashMap<>();
+        linux.put("url", "https://example.invalid/linux.tar.gz");
+        Map<String, Object> windows = new HashMap<>();
+        windows.put("url", "https://example.invalid/windows.zip");
+        Map<String, Object> build = new HashMap<>();
+        build.put("linux", linux);
+        build.put("windows", windows);
+        Map<String, Object> jdk = new HashMap<>();
+        jdk.put("17", build);
+        Map<String, Object> platform = new HashMap<>();
+        platform.put("jdk", jdk);
+        SetJdkResolver.use(platform);
+        assertEquals(Optional.of("https://example.invalid/linux.tar.gz"),
+                SetJdkResolver.url(17, OperatingSystem.LINUX, Architecture.X86_64));
+        assertEquals(Optional.of("https://example.invalid/windows.zip"),
+                SetJdkResolver.url(17, OperatingSystem.WINDOWS, Architecture.X86_64));
+        assertEquals(Optional.empty(), SetJdkResolver.url(17, OperatingSystem.MAC_OS, Architecture.X86_64));
+        assertEquals(Optional.empty(), SetJdkResolver.url(17, OperatingSystem.LINUX, Architecture.AARCH64));
+        assertEquals(Optional.empty(), SetJdkResolver.url(9, OperatingSystem.LINUX, Architecture.X86_64));
     }
 
     @Test

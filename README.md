@@ -20,8 +20,15 @@ its line. A commit here is never written by hand.
 
 ## Building without Workbench
 
-Clone this repository and the projects you need side by side, then run `python tools/checkout.py`: it checks each
-sibling out at the commit `set.json` names and prints the order to build in. A build made this way is a
-development build: its bytes are not checked against the set.
+A project builds from a plain clone with `./gradlew build`. Its `set.pin` names a revision of this repository, which
+the project's `settings.gradle` clones once into the Gradle user home; `-Pset.dir=<folder>` names another (a relative
+path is the project's). A file the set names that is not in a Store comes from the mirror, a public copy of the Store's
+`files/<sha256>/<file>` layout (`-Pset.mirror`, default https://maven.orthrus.cc/store/), and is kept only when its
+SHA-256 is the one `set.json` gives. `-Pset.with.<project>=<folder>` uses your own build of a sibling instead.
+A JDK the platform names that the machine lacks is downloaded by Gradle from the platform's URL.
+
+To build siblings yourself, clone them beside this repository and run `python tools/checkout.py`: it checks each out
+at the commit `set.json` names and prints the order to build in. A build made with a stand-in is a development build:
+its bytes are not checked against the set.
 
 `python tools/check_set.py` checks `set.json` against the schema.

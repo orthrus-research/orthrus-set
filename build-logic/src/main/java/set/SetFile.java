@@ -13,34 +13,56 @@ import java.util.Map;
  * The set a build resolves: set.json at one revision, where the Store keeps the files it names, and the stand-ins
  * that replace a sibling's files with a folder or JAR of the person's own.
  *
- * <p>There are two answers only. -Pset.dir names a folder holding set.json (a job's export, or a plain clone of the
- * Set). Otherwise the nearest .set file above the build names a revision, read from -Pset.home/&lt;revision&gt;.
+ * <p>Three answers, in order. -Pset.dir names a folder holding set.json (a job's export, or a plain clone of the Set);
+ * a relative path is the project's. Otherwise the nearest .set file above the build names a revision, read from
+ * -Pset.home/&lt;revision&gt; (a Workbench worktree). Otherwise the set.pin beside the settings file names a revision of the
+ * public Set, which settings.gradle has cloned into the Gradle user home ({@link #pinnedDir}).
+ *
+ * <p>A file the set names comes from the Store when there is one and it holds the file, else from the mirror (a public
+ * copy of the Store's files/&lt;sha256&gt;/&lt;file&gt; layout, -Pset.mirror, default {@link #DEFAULT_MIRROR}), downloaded
+ * once into the Gradle user home and checked against its SHA-256.
  */
 final class SetFile {
+    static final String PIN = "set.pin";
+    static final String DEFAULT_MIRROR = "https://maven.orthrus.cc/store/";
+
     final File dir;
     final String revision;
     final Map<String, Object> data;
     final File store;
+    final String mirror;        // the public copy of the Store's files, or null with -Pset.mirror= (none)
+    final File files;           // where files taken from the mirror are kept, by SHA-256
     final File work;            // the folder holding the .set this build took its revision from, if any
     final Map<String, File> standIns = new LinkedHashMap<>();
     String consumer;            // this build's project name: -Pset.project, else [project] name in its project.toml
 
-    private SetFile(File dir, String revision, Map<String, Object> data, File store, File work) {
+    private SetFile(File dir, String revision, Map<String, Object> data, File store, String mirror, File files,
+            File work) {
         this.dir = dir;
         this.revision = revision;
         this.data = data;
         this.store = store;
+        this.mirror = mirror;
+        this.files = files;
         this.work = work;
     }
 
+    /** Where settings.gradle clones the revision a set.pin names, and where this reads it. */
+    static File pinnedDir(File gradleUserHome, String revision) {
+        return new File(gradleUserHome, "caches/orthrus-set/" + revision);
+    }
+
     @SuppressWarnings("unchecked")
-    static SetFile locate(File settingsDir, Map<String, String> properties) {
+    static SetFile locate(File settingsDir, Map<String, String> properties, File gradleUserHome) {
         String given = properties.get("set.dir");
         File work = null;
-        File dir;
-        String revision;
+        File dir = null;
+        String revision = null;
         if (given != null) {
             dir = new File(given);
+            if (!dir.isAbsolute()) {
+                dir = new File(settingsDir, given);
+            }
             revision = "(" + dir.getName() + ")";
         } else {
             File mark = null;
@@ -51,14 +73,22 @@ final class SetFile {
                 }
             }
             String home = properties.get("set.home");
-            if (mark == null || home == null) {
-                throw new IllegalStateException("No set for this folder: run wb work sync, or pass "
-                        + "-Pset.dir=<clone of the Set>");
+            if (mark != null && home != null) {
+                Map<String, Object> mine = (Map<String, Object>) Json.parse(read(mark.toPath()));
+                revision = String.valueOf(mine.get("set"));
+                dir = new File(home, revision);
+                work = mark.getParentFile();
             }
-            Map<String, Object> mine = (Map<String, Object>) Json.parse(read(mark.toPath()));
-            revision = String.valueOf(mine.get("set"));
-            dir = new File(home, revision);
-            work = mark.getParentFile();
+        }
+        if (dir == null) {
+            File pin = new File(settingsDir, PIN);
+            if (!pin.isFile()) {
+                throw new IllegalStateException("No set for this folder: commit a " + PIN + ", pass "
+                        + "-Pset.dir=<clone of the Set>, or run wb work sync");
+            }
+            Map<String, Object> pinned = (Map<String, Object>) Json.parse(read(pin.toPath()));
+            revision = String.valueOf(pinned.get("set"));
+            dir = pinnedDir(gradleUserHome, revision);
         }
         File json = new File(dir, "set.json");
         if (!json.isFile()) {
@@ -69,7 +99,9 @@ final class SetFile {
             throw new IllegalStateException(json + " is not schema 1");
         }
         String store = properties.get("set.store");
-        SetFile set = new SetFile(dir, revision, data, store == null ? null : new File(store), work);
+        String mirror = properties.getOrDefault("set.mirror", DEFAULT_MIRROR);
+        SetFile set = new SetFile(dir, revision, data, store == null ? null : new File(store),
+                mirror.isEmpty() ? null : mirror, new File(gradleUserHome, "caches/orthrus-set/files"), work);
         set.findStandIns(settingsDir, properties);
         set.consumer = properties.containsKey("set.project") ? properties.get("set.project") : projectName(settingsDir);
         return set;

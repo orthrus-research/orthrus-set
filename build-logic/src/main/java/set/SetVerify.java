@@ -14,11 +14,18 @@ import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
 import org.gradle.work.DisableCachingByDefault;
 
-/** Re-hashes every file the project took from the Store against the SHA-256 set.json gives it. */
+/**
+ * Re-hashes every file the project took from the Store (or the mirror) against the SHA-256 set.json gives it, and each
+ * recorded file of the third entries it took, as resolved, against that entry's SHA-256.
+ */
 @DisableCachingByDefault(because = "it reads files to prove their bytes; nothing to cache")
 public abstract class SetVerify extends DefaultTask {
     @Internal
     public abstract MapProperty<File, String> getFiles();
+
+    /** A third entry's resolved file, with "&lt;sha256&gt; &lt;what&gt;". */
+    @Internal
+    public abstract MapProperty<File, String> getThird();
 
     @TaskAction
     public void verify() {
@@ -28,6 +35,15 @@ public abstract class SetVerify extends DefaultTask {
                 throw new GradleException(entry.getKey() + " is " + actual + ", not the " + entry.getValue()
                         + " the set names: the Store was changed outside Workbench; run wb work sync, and if it "
                         + "stays, wb run store.verify");
+            }
+        }
+        for (Map.Entry<File, String> entry : getThird().get().entrySet()) {
+            String[] expected = entry.getValue().split(" ", 2);
+            String actual = sha256(entry.getKey());
+            if (!actual.equals(expected[0])) {
+                throw new GradleException(entry.getKey().getName() + " resolved for " + expected[1] + " is " + actual
+                        + ", not the " + expected[0] + " the set names: its repository serves other bytes than the "
+                        + "ones landed");
             }
         }
     }
