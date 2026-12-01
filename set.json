@@ -241,7 +241,7 @@
   "plugin_repositories": [
    "https://maven.cleanroommc.com"
   ],
-  "logic": "a769f61e4d7e4896cc398ea5bea7ac0f8958c6df"
+  "logic": "f8ad3ed3ee14f3d2a12b07bbc3e310371bf91f3e"
  },
  "holds": {
   "cubature:mod@orthlib": {
