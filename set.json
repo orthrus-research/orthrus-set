@@ -113,10 +113,10 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "d186671f9e58c1a9f1241758f439c2b752c578fa",
+   "commit": "551c7dd54da97d714e69fd8e88f1f1f289ae18b1",
    "artifacts": {
     "mod": {
-     "sha256": "e2958cbf2b05ce78089bd28598ddb81b14a6581f713aef2bf8af28174634fca6",
+     "sha256": "e3ed2056f67403c59d1b1f2a07337a2e7c4da32bb7340f999fd61bd4bf0049a9",
      "file": "quadrature-0.1.0-dev.jar",
      "glob": "build/libs/quadrature-*-dev.jar",
      "check": "build"
