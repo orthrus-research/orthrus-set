@@ -244,18 +244,6 @@
   "logic": "f8ad3ed3ee14f3d2a12b07bbc3e310371bf91f3e"
  },
  "holds": {
-  "cubature:mod@orthlib": {
-   "commit": "c3e240d12da170d3e3df33fa0644828d40d0b6f5",
-   "artifacts": {
-    "mod": {
-     "sha256": "a8709af51acbd5f1b8d8d17f2e22e2563906d3ded190c6e9eeab54f4846bab18",
-     "file": "Cubature-cleanroom.jar"
-    }
-   },
-   "reason": "OrthLib's Cubature adapter stays on the Cubature of its native qualification until it is requalified on the current Cubature line",
-   "since": "2026-11-24",
-   "source": "OrthLib's owner-qualification copy of Cubature c3e240d1 (Cubature-cleanroom.jar)"
-  },
   "gtceur:mod@guidegtr": {
    "commit": "5568f5055f7ed5130bd0184d3bfdfc51f278b532",
    "artifacts": {
@@ -269,16 +257,16 @@
    "source": "GuideGTR's staged copy of GTCEu-Reloaded 5568f505 (gregtech-1.12.2-2.8.7-beta.jar), built with Gradle 8.9, Java 17 and RetroFuturaGradle 1.4.0 by GuideGTR's tools/build_gtceur.ps1"
   },
   "orthlib:cubature-adapter": {
-   "commit": "94e973db5c9c1d73bbee97b8deb1bafe4ce9ae70",
+   "commit": "f52db3e7cd2cdea7e8a7cfddf8044794e84e2579",
    "artifacts": {
     "cubature-adapter": {
-     "sha256": "a15dd81a3a0285fce22301fe6c7b325ca578abd56cebf17a7841a192e274273a",
+     "sha256": "8a29b69b6e99ca25c974e9b76aaac95a0c841f53eb42f83329393d976582241b",
      "file": "orthlib-0.5.0-dev-cubature.jar"
     }
    },
-   "reason": "The exact adapter of OrthLib's T1 native qualification, built against Cubature c3e240d1 (a8709af5); held until it is requalified on current OrthLib and Cubature lines",
-   "since": "2026-11-23",
-   "source": "OrthLib 94e973db reobfCubatureJar, the owner's qualification copy"
+   "reason": "OrthLib's Cubature adapter requalified on the current lines: built from OrthLib f52db3e (reobfCubatureJar) against Cubature 288a8f98, whose integration tests pass (14/14); Riven's launch takes it until OrthLib's line publishes the adapter",
+   "since": "2026-12-04",
+   "source": "OrthLib f52db3e reobfCubatureJar, built with Cubature 288a8f98 (Store b81abdbd) as the stand-in"
   }
  },
  "doctor": {
