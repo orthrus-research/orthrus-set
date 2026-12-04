@@ -77,7 +77,7 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "f52db3e7cd2cdea7e8a7cfddf8044794e84e2579",
+   "commit": "56c91e91ce036cc89d4cc2247c950b330b4571df",
    "artifacts": {
     "mod": {
      "sha256": "d7759270bbe107cc234be0fcdfdabf9b1a5e6672d2952f00bf3b45df01199856",
@@ -113,7 +113,7 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "551c7dd54da97d714e69fd8e88f1f1f289ae18b1",
+   "commit": "5253d55885cb620465025de6d86a5849f0a4ae1f",
    "artifacts": {
     "mod": {
      "sha256": "e3ed2056f67403c59d1b1f2a07337a2e7c4da32bb7340f999fd61bd4bf0049a9",
