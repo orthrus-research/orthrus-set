@@ -124,6 +124,12 @@
     }
    },
    "url": "https://github.com/orthrus-research/Quadrature.git"
+  },
+  "workbench": {
+   "branch": "main",
+   "commit": "138f1af99c46dcdcc069cd73046d2045c2bc68dc",
+   "artifacts": {},
+   "url": "https://github.com/orthrus-research/WorkbenchReloaded.git"
   }
  },
  "third": {
