@@ -3,7 +3,7 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "cd1216ad188d8f76da6703c1242a0f7ecfe66423",
+   "commit": "412c001495e7e2a522728684e0ff49a9b3183c33",
    "artifacts": {
     "mod": {
      "sha256": "d4e45e3c50ea3f47172c32bb2d747dff4617c9862ce1ff94d5037743914d99bd",
@@ -21,7 +21,8 @@
      "sha256": "3c3d0525a769f6af76d430bb3060f789cc855eb2ad3ae22362a4b40ab5361b6d",
      "file": "cubicchunks-lab-0.1.0-cleanroom.jar",
      "glob": "lab/build/*/libs/cubicchunks-lab-*-cleanroom.jar",
-     "check": "lab"
+     "check": "lab",
+     "mod_id": "cubiclab"
     }
    },
    "url": "https://github.com/orthrus-research/Cubature.git"
