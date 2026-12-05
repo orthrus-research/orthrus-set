@@ -53,22 +53,22 @@
   },
   "guidegtr": {
    "branch": "feat/build-on-orthlib",
-   "commit": "04ebfb46a3dd971b75af90b4a14480f716cab1e0",
+   "commit": "89f4f1e75610fd8359a0e271fb65c38846f2ee83",
    "artifacts": {
     "mod": {
-     "sha256": "4e60b7811bffea89d0efc3fc0b899f2caa28abd536b228a8a9ac1194a49fb49b",
+     "sha256": "2842d59a3f9838e9b083afd55c2f1181edb2135cf826117a13917fd220f36295",
      "file": "igg-0.1.0-dev.jar",
      "glob": "build/libs/igg-*-dev.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "ce340179be90298199750dfa1c5e44c75a7a39edb9c7c86593b43a90c1eb4ca7",
+     "sha256": "fdf68a20bd3b621e9f914c2f837b3727238f37994e13679392a566c208bee801",
      "file": "igg-0.1.0-dev-mcp.jar",
      "glob": "build/libs/igg-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "ae5df79a0c4d0117dd732461f67ebf748e7979e80673a7f7e2eb222f1f077fae",
+     "sha256": "6227200f33c95581c621aded296adb0364f4c82a6fc78a82c58528a2488bb069",
      "file": "igg-0.1.0-dev-sources.jar",
      "glob": "build/libs/igg-*-sources.jar",
      "check": "build"
