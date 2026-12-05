@@ -174,7 +174,8 @@
    "file": "wbdrive-0.2.0.jar",
    "sha256": "720bed1aa076d0b90f46a985005ed6f086d47297153ac1838007b9b490c8bf06",
    "source": "https://github.com/orthrus-research/WorkbenchReloaded/tree/886a6f6/mods/drive-agent, rebuilt byte for byte from that tree",
-   "licence": "Apache-2.0"
+   "licence": "Apache-2.0",
+   "mod_id": "wbdrive"
   }
  },
  "platform": {
