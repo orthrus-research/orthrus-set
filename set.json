@@ -125,6 +125,31 @@
    },
    "url": "https://github.com/orthrus-research/Quadrature.git"
   },
+  "riven": {
+   "branch": "main",
+   "commit": "9367b3c5eaac0c63fe28861a82554485ff8ca651",
+   "artifacts": {
+    "mod": {
+     "sha256": "d60b8ac02badb2a9e1281b354ee7fc687064215f3b172eed8fb131e67f82d287",
+     "file": "riven-0.0.1-cleanroom.jar",
+     "glob": "build/libs/riven-*-cleanroom.jar",
+     "check": "riven-build"
+    },
+    "dev": {
+     "sha256": "37fa8feaf017194ecce83621d56f5cb9aba529db25675aaebc412ac66192e697",
+     "file": "riven-0.0.1-dev.jar",
+     "glob": "build/libs/riven-*-dev.jar",
+     "check": "riven-build"
+    },
+    "sources": {
+     "sha256": "0e6c54cd56d9c3714ec888c7dea3ef30f98565d069bd2bd19d0be22cf99eba18",
+     "file": "riven-0.0.1-sources.jar",
+     "glob": "build/libs/riven-*-sources.jar",
+     "check": "riven-build"
+    }
+   },
+   "url": "https://github.com/orthrus-research/Riven.git"
+  },
   "workbench": {
    "branch": "main",
    "commit": "138f1af99c46dcdcc069cd73046d2045c2bc68dc",
