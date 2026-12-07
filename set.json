@@ -29,22 +29,22 @@
   },
   "gtceur": {
    "branch": "feat/render-interface-release",
-   "commit": "562cf79cc026ac88bb03d7b12141a7fa99ae5820",
+   "commit": "b33254ee3c6842bf5d7a8b4cb990c9cf6594ea7d",
    "artifacts": {
     "mod": {
-     "sha256": "b5be0f3f1770a32d320764a49ec4e51649a64eb5711626491d4a823c7e5fd32e",
+     "sha256": "505577d9a6c90d347bb1447a4d4b3b8bd0ad9f971ab8798ae6b7094b37395ece",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1.jar",
      "glob": "build/libs/gtceu-reloaded-*-alpha.1.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "e74dc34f5c0bd72a58896928fc9e8a3d85e702d44ac121d5767cb41ed353ce33",
+     "sha256": "65b8bd15167fcb6fee4220079bdb53ed6aeb1e1a3e8a8ea9399ac3565aa5b479",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-mcp.jar",
      "glob": "build/libs/gtceu-reloaded-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "ebe1330b202f9c8f6a90fde80b130115b90141941f37f86f45d7ecc5cc1f2f07",
+     "sha256": "cb9b288a2202ddd55efe74f3ea0c8e43114599f05348a7a5bb203676f668d5ad",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-sources.jar",
      "glob": "build/libs/gtceu-reloaded-*-sources.jar",
      "check": "build"
@@ -54,22 +54,22 @@
   },
   "guidegtr": {
    "branch": "feat/build-on-orthlib",
-   "commit": "89f4f1e75610fd8359a0e271fb65c38846f2ee83",
+   "commit": "5450cbc7bec9332fb9152d72da628dd29ccfb87b",
    "artifacts": {
     "mod": {
-     "sha256": "2842d59a3f9838e9b083afd55c2f1181edb2135cf826117a13917fd220f36295",
+     "sha256": "894016ea8219983a8e9160e59d468dba363be4f74bf23764f0635245314ee5be",
      "file": "igg-0.1.0-dev.jar",
      "glob": "build/libs/igg-*-dev.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "fdf68a20bd3b621e9f914c2f837b3727238f37994e13679392a566c208bee801",
+     "sha256": "20a6b4f045d9a5c9ac5961db1e7a378f86ee04bb920e8bcbde7941bbcca23c19",
      "file": "igg-0.1.0-dev-mcp.jar",
      "glob": "build/libs/igg-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "6227200f33c95581c621aded296adb0364f4c82a6fc78a82c58528a2488bb069",
+     "sha256": "6e4385c203896428c066d0e0657d1093459e56f95cc742646dfd31eb05b0e47f",
      "file": "igg-0.1.0-dev-sources.jar",
      "glob": "build/libs/igg-*-sources.jar",
      "check": "build"
@@ -78,35 +78,35 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "56c91e91ce036cc89d4cc2247c950b330b4571df",
+   "commit": "3ef8776f2a48be5b07d19a31151c5ce47c1b6c5e",
    "artifacts": {
     "mod": {
-     "sha256": "d7759270bbe107cc234be0fcdfdabf9b1a5e6672d2952f00bf3b45df01199856",
-     "file": "orthlib-0.5.0-dev.jar",
+     "sha256": "4c30bebf7c523a77fbd2bcc2fe7a146a339da77704df3774014b4db9b524bebc",
+     "file": "orthlib-0.5.0.jar",
      "glob": "build/publication/mod/*.jar",
      "check": "root"
     },
     "mcp": {
-     "sha256": "bcd123e50d2da344215cf3c3e7423a541389c9876f70de37c2bd46a5580bf6f4",
-     "file": "orthlib-0.5.0-dev-mcp.jar",
+     "sha256": "3fa181a57bd4c18da80b2c3cff5dd83881f8d0bdddd8e7d40791593ddf021aba",
+     "file": "orthlib-0.5.0-mcp.jar",
      "glob": "build/publication/mcp/*.jar",
      "check": "root"
     },
     "sources": {
-     "sha256": "dbd4b60351b87ed73511c1a64173781a0482d607ca51a9481cb21249f7d1b6b8",
-     "file": "orthlib-0.5.0-dev-sources.jar",
+     "sha256": "bbd0175ba4552b52250bf2b3f2551e6d44c794bf5fb401720e05c9af664e4ecc",
+     "file": "orthlib-0.5.0-sources.jar",
      "glob": "build/publication/sources/*.jar",
      "check": "root"
     },
     "pom": {
-     "sha256": "d6d70ccbac2f1a815c0e721bc4f61d81c627d7389418f317c5debd01d0b56256",
+     "sha256": "ba068583700ee9700692f93d6bb53a4af37ec1456c4b5de55955e1dd10f9123d",
      "file": "pom-default.xml",
      "glob": "build/publication/pom/pom-default.xml",
      "check": "root"
     },
     "mixinkit": {
      "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
-     "file": "orthlib-mixinkit-0.5.0-dev.jar",
+     "file": "orthlib-mixinkit-0.5.0.jar",
      "glob": "build/publication/mixinkit/*.jar",
      "check": "root"
     }
