@@ -29,7 +29,7 @@
   },
   "gtceur": {
    "branch": "feat/render-interface-release",
-   "commit": "a79a39337dfe9b3726888326ae4930a24ccd3e7d",
+   "commit": "ac6282806f966fd50e05de7dc6ba8561936aa328",
    "artifacts": {
     "mod": {
      "sha256": "72b46e3c0afe3add4f3a8ff5dec9a03240ab5ecd05478b51d03ba66b87236547",
