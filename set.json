@@ -3,16 +3,16 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "eea026043421b51fe39727bb92ab25083432ea3c",
+   "commit": "4f3cd2cdbd0ce84e18fc22ed7ae1a91cf8d5d56b",
    "artifacts": {
     "mod": {
-     "sha256": "8d310667185109fd3ce24d7bef9037f3ae0716af63f32afdd3af951c3b85d395",
+     "sha256": "719b74777af246b108054f123b9c3ae1585e1597982c225b649927bb43d425dd",
      "file": "Cubature-1.12.2-0.1.4.0-cleanroom.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-cleanroom.jar",
      "check": "cleanroom"
     },
     "sources": {
-     "sha256": "1a5e47b32a2e82dc5f63f77207421d665613d589a4a94bef2193b808a02256bd",
+     "sha256": "0d3439f546420d0726f8f1c2d8e2b820b618cc467190403c1bfa1238a3a172e4",
      "file": "Cubature-1.12.2-0.1.4.0-sources.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-sources.jar",
      "check": "cleanroom"
@@ -29,22 +29,22 @@
   },
   "gtceur": {
    "branch": "feat/render-interface-release",
-   "commit": "499f19ff9b9bab94af9588dfc09e242db6fd268d",
+   "commit": "a79a39337dfe9b3726888326ae4930a24ccd3e7d",
    "artifacts": {
     "mod": {
-     "sha256": "55bf4c102e81265a3d8a4b3a76fce26ed217b56590e6b7146e1098453b6ec1cc",
+     "sha256": "72b46e3c0afe3add4f3a8ff5dec9a03240ab5ecd05478b51d03ba66b87236547",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1.jar",
      "glob": "build/libs/gtceu-reloaded-*-alpha.1.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "062b27be5bbd1ba7368e435a9aa8cae89712ce55b1e4418f0b35534f8b7f4d80",
+     "sha256": "8e6f61d55db5264b1b78927c2a22b1f79620535f8586df01dc025bcd4204d951",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-mcp.jar",
      "glob": "build/libs/gtceu-reloaded-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "1f20488b3add83afbee23856431885cbc1925610c7b60cbf428597faf6f638ed",
+     "sha256": "f20babb97f155ea8af41be8fcf5b7e6f5a1764da184873cc645e393066bf7536",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-sources.jar",
      "glob": "build/libs/gtceu-reloaded-*-sources.jar",
      "check": "build"
