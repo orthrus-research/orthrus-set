@@ -127,7 +127,7 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "32de265c6b7d58182f13d2c85b2f0b28c6b33b44",
+   "commit": "a111a1d27b087cda0a3726873bcde1a525edbc14",
    "artifacts": {
     "mod": {
      "sha256": "d60b8ac02badb2a9e1281b354ee7fc687064215f3b172eed8fb131e67f82d287",
