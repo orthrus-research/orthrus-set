@@ -114,7 +114,7 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "5253d55885cb620465025de6d86a5849f0a4ae1f",
+   "commit": "e024c91a67319245b9e45952e9c252fa84e4d290",
    "artifacts": {
     "mod": {
      "sha256": "e3ed2056f67403c59d1b1f2a07337a2e7c4da32bb7340f999fd61bd4bf0049a9",
