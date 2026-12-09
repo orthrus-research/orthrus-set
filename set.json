@@ -29,22 +29,22 @@
   },
   "gtceur": {
    "branch": "feat/render-interface-release",
-   "commit": "ac6282806f966fd50e05de7dc6ba8561936aa328",
+   "commit": "e1b2dc2125a4ee78388bae95599f4b4ffb824d5c",
    "artifacts": {
     "mod": {
-     "sha256": "72b46e3c0afe3add4f3a8ff5dec9a03240ab5ecd05478b51d03ba66b87236547",
+     "sha256": "9a85a729a79183c617d2dadc1156164ff8ee9a120cf04d686023a1af8620af0f",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1.jar",
      "glob": "build/libs/gtceu-reloaded-*-alpha.1.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "8e6f61d55db5264b1b78927c2a22b1f79620535f8586df01dc025bcd4204d951",
+     "sha256": "d1fcf6818191e49e45594c6b6b8432743dcf0a9023378a776df05d8f352e39b4",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-mcp.jar",
      "glob": "build/libs/gtceu-reloaded-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "f20babb97f155ea8af41be8fcf5b7e6f5a1764da184873cc645e393066bf7536",
+     "sha256": "6332c56ec43bccbd1a10038ee656ea8d836ee6dbb9a8dc921324dae7066f3527",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.1-sources.jar",
      "glob": "build/libs/gtceu-reloaded-*-sources.jar",
      "check": "build"
