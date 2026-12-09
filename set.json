@@ -3,16 +3,16 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "0981c07aee435ee969322bed42ad3f8fdc34c722",
+   "commit": "7d9c7d5111ee58e34db8855e457680b7922a373c",
    "artifacts": {
     "mod": {
-     "sha256": "0081f02fa3312308854910ce1ebe140c44211ae65c19b60995ac94ac2d25ed69",
+     "sha256": "c4047602c5fd260e565fd4f15c18d516fad464cb070f2b2638054c604dd1d48b",
      "file": "Cubature-1.12.2-0.1.5.0-cleanroom.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-cleanroom.jar",
      "check": "cleanroom"
     },
     "sources": {
-     "sha256": "5725606173b6c1410ed39b947bff4190d4e4d68c941325546e55f0e7215ac491",
+     "sha256": "2750d3ed2bf9bdbebfc6ee99ada8a3f8574354d2ec122f5e20f178e342841f86",
      "file": "Cubature-1.12.2-0.1.5.0-sources.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-sources.jar",
      "check": "cleanroom"
