@@ -3,22 +3,22 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "4f3cd2cdbd0ce84e18fc22ed7ae1a91cf8d5d56b",
+   "commit": "0981c07aee435ee969322bed42ad3f8fdc34c722",
    "artifacts": {
     "mod": {
-     "sha256": "719b74777af246b108054f123b9c3ae1585e1597982c225b649927bb43d425dd",
-     "file": "Cubature-1.12.2-0.1.4.0-cleanroom.jar",
+     "sha256": "0081f02fa3312308854910ce1ebe140c44211ae65c19b60995ac94ac2d25ed69",
+     "file": "Cubature-1.12.2-0.1.5.0-cleanroom.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-cleanroom.jar",
      "check": "cleanroom"
     },
     "sources": {
-     "sha256": "0d3439f546420d0726f8f1c2d8e2b820b618cc467190403c1bfa1238a3a172e4",
-     "file": "Cubature-1.12.2-0.1.4.0-sources.jar",
+     "sha256": "5725606173b6c1410ed39b947bff4190d4e4d68c941325546e55f0e7215ac491",
+     "file": "Cubature-1.12.2-0.1.5.0-sources.jar",
      "glob": "cleanroom/build/*/libs/Cubature-*-sources.jar",
      "check": "cleanroom"
     },
     "lab-observer": {
-     "sha256": "3c3d0525a769f6af76d430bb3060f789cc855eb2ad3ae22362a4b40ab5361b6d",
+     "sha256": "f43014eadebda4f1ea45d88de7081f1e29b4337424b2c19e500b1565c318eede",
      "file": "cubicchunks-lab-0.1.0-cleanroom.jar",
      "glob": "lab/build/*/libs/cubicchunks-lab-*-cleanroom.jar",
      "check": "lab",
@@ -127,7 +127,7 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "9367b3c5eaac0c63fe28861a82554485ff8ca651",
+   "commit": "32de265c6b7d58182f13d2c85b2f0b28c6b33b44",
    "artifacts": {
     "mod": {
      "sha256": "d60b8ac02badb2a9e1281b354ee7fc687064215f3b172eed8fb131e67f82d287",
