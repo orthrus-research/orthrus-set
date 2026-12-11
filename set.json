@@ -29,7 +29,7 @@
   },
   "gtceur": {
    "branch": "main",
-   "commit": "00f400d39476121495abf74c891629e0203c5206",
+   "commit": "d0bc3c73bb34ab2703e785c7bb5eb6cbf72de7b5",
    "artifacts": {
     "mod": {
      "sha256": "9a85a729a79183c617d2dadc1156164ff8ee9a120cf04d686023a1af8620af0f",
