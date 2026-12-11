@@ -300,18 +300,6 @@
    "reason": "OrthLib's Cubature adapter requalified on the current lines: built from OrthLib f52db3e (reobfCubatureJar) against Cubature 288a8f98, whose integration tests pass (14/14); Riven's launch takes it until OrthLib's line publishes the adapter",
    "since": "2026-12-04",
    "source": "OrthLib f52db3e reobfCubatureJar, built with Cubature 288a8f98 (Store b81abdbd) as the stand-in"
-  },
-  "orthlib:mui": {
-   "commit": "3ef8776f2a48be5b07d19a31151c5ce47c1b6c5e",
-   "artifacts": {
-    "mui": {
-     "sha256": "6bec6fabe0783625b22f3c050aec8d23760b97f25f34cab91d01994fce21b443",
-     "file": "orthlib-0.5.0-mui.jar"
-    }
-   },
-   "reason": "the optional MUI adapter JAR of OrthLib 0.5.0, built by CI from the release commit, which does not declare it as an artifact",
-   "since": "2026-12-11",
-   "source": "Workbench CI run j_01M9HFWWPHPPPHFJ8B0TKY, check all, OrthLib 3ef8776"
   }
  },
  "doctor": {
