@@ -28,8 +28,8 @@
    "url": "https://github.com/orthrus-research/Cubature.git"
   },
   "gtceur": {
-   "branch": "feat/render-interface-release",
-   "commit": "0ef3e26e8229ae702cf0471094a0eb82e91acc34",
+   "branch": "main",
+   "commit": "00f400d39476121495abf74c891629e0203c5206",
    "artifacts": {
     "mod": {
      "sha256": "9a85a729a79183c617d2dadc1156164ff8ee9a120cf04d686023a1af8620af0f",
