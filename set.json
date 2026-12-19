@@ -3,30 +3,30 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "7f1c361c2c14b890715f14c60f13d526ef7bbcd0",
+   "commit": "2503124fa91adebe7bec34f6281daff8e7b356f8",
    "artifacts": {
     "mod": {
-     "sha256": "57029e027aab2c8abea3ca613e4129e1568c296276f7f2eb75a39432fcba6a4c",
-     "file": "cubature-1.12.2-0.2.1.0.jar",
+     "sha256": "e9f25053f509b4e4a13fb557bf8630887b918774dd04bddedef00d2b47958de9",
+     "file": "cubature-1.12.2-0.2.1.1.jar",
      "glob": "build/libs/cubature-[0-9]*[!sp].jar",
      "check": "cleanroom"
     },
     "sources": {
      "sha256": "500e65751449c94028b9320fdd1fc6168014c57ee65ac336b483333d7732804f",
-     "file": "cubature-1.12.2-0.2.1.0-sources.jar",
+     "file": "cubature-1.12.2-0.2.1.1-sources.jar",
      "glob": "build/libs/cubature-[0-9]*-sources.jar",
      "check": "cleanroom"
     },
     "lab-observer": {
-     "sha256": "1bafe318ea52069453c252bc90689e7e20f7238ee4b572aa72d963b665dcad90",
-     "file": "cubature-lab-1.12.2-0.2.1.0.jar",
+     "sha256": "4f95c691103b264e7442c368e0af810387bb106b1fe7e3a7cf8c7dbec86eb8d8",
+     "file": "cubature-lab-1.12.2-0.2.1.1.jar",
      "glob": "lab/build/libs/cubature-lab-[0-9]*[!sp].jar",
      "check": "lab",
      "mod_id": "cubiclab"
     },
     "dev-release": {
-     "sha256": "22a29754c1646e0dd34a41c223ce09ba29cf92718a30a3eb1c62dd80951fcbb0",
-     "file": "cubature-1.12.2-0.2.1.0-DEV.jar",
+     "sha256": "763cee1db4a424a47244e37b29a738c3478f62298019d30364415da95345084d",
+     "file": "cubature-1.12.2-0.2.1.1-DEV.jar",
      "glob": "build/libs/cubature-[0-9]*-DEV.jar",
      "check": "dev-release"
     }
@@ -60,47 +60,47 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "4227bcc21eeeeb05249d3272a2ad26c509692e97",
+   "commit": "4345cf8a184eed843ae67ea5db2d5ec6ea0b2235",
    "artifacts": {
     "mod": {
-     "sha256": "33f24c12974a52b8b643d4041300cc8ed2d9e72b1ed6f298392a7a7eca545d1d",
-     "file": "orthlib-0.7.0-dev.jar",
+     "sha256": "5231f536f911ace517b4e9877abd7a9b08d2ed669498ac9441139bfe82d3461b",
+     "file": "orthlib-0.7.0-dev.1.jar",
      "glob": "build/libs/orthlib-[0-9]*[!sp].jar",
      "check": "root"
     },
     "mcp": {
-     "sha256": "99bd226123aceb31d4e4cc88ad5264c72908402547f28d2154f7b4295e47c748",
-     "file": "orthlib-0.7.0-dev-mcp.jar",
+     "sha256": "d91948bd47a101150ffb7789e64d204958d01df9e9068d628942783721f9bc8e",
+     "file": "orthlib-0.7.0-dev.1-mcp.jar",
      "glob": "build/libs/orthlib-[0-9]*-mcp.jar",
      "check": "root"
     },
     "sources": {
-     "sha256": "a10cba45be1fa8f811dc92927bc0b331bf0012b5fafa4c13cc39c7c23460b4ff",
-     "file": "orthlib-0.7.0-dev-sources.jar",
+     "sha256": "8c04a7c6f3f04912c7a1d2a5f2ecfd66eb01ec619dd8bf8aa4d5b5e496660e4e",
+     "file": "orthlib-0.7.0-dev.1-sources.jar",
      "glob": "build/libs/orthlib-[0-9]*-sources.jar",
      "check": "root"
     },
     "pom": {
-     "sha256": "8e9fd1a00c7b6075affc07cdd96f6b3190b2531ef9a6011ea8b1359da07337fd",
+     "sha256": "4e2d723e59d82620f660923051a8c844c85d0c5ada2fc55aa452bc731f26c24f",
      "file": "pom-default.xml",
      "glob": "build/publication/pom/pom-default.xml",
      "check": "root"
     },
     "mixinkit": {
      "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
-     "file": "orthlib-mixinkit-0.7.0-dev.jar",
+     "file": "orthlib-mixinkit-0.7.0-dev.1.jar",
      "glob": "mixinkit/build/libs/orthlib-mixinkit-[0-9]*[!sp].jar",
      "check": "root"
     },
     "cubature-adapter": {
-     "sha256": "f6551cfe7fa42891ab67b05311465db06f29b2422857b815bc79e511305345db",
-     "file": "orthlib-cubature-0.7.0-dev.jar",
+     "sha256": "735da69dc2adf771e20edeb5e5ed9c318aa7d928329eed5412c6bf83c79d6579",
+     "file": "orthlib-cubature-0.7.0-dev.1.jar",
      "glob": "build/libs/orthlib-cubature-[0-9]*[!sp].jar",
      "check": "cubature"
     },
     "writer-probe": {
-     "sha256": "0e5bc8dd9a2067abf53683d6b368ed0402e3857b30848fdd4eac2c0c3df91e4b",
-     "file": "orthlib-writer-probe-0.7.0-dev.jar",
+     "sha256": "8e0594e230263f3a15cb922c30adb6e0d9c389d1e1369d3589aa1d17de271351",
+     "file": "orthlib-writer-probe-0.7.0-dev.1.jar",
      "glob": "build/libs/orthlib-writer-probe-[0-9]*[!sp].jar",
      "check": "probe"
     }
@@ -109,17 +109,17 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "91da034e53f2ccd7a7a7a5df5434cd5e7b865f19",
+   "commit": "707815858a0138a48216d53abbab2c9ad6abe96f",
    "artifacts": {
     "mod": {
-     "sha256": "371d42c809825a03b282345e27a0f4fb00807067ae675213f98a5d15c3bb9155",
-     "file": "quadrature-0.1.0-dev.jar",
+     "sha256": "4e802eb474763888af6ed54b17116c0cc17d14efeb63a52ea8fb9457a40dbb50",
+     "file": "quadrature-0.1.0-dev.1.jar",
      "glob": "build/libs/quadrature-[0-9]*[!sp].jar",
      "check": "build"
     },
     "nvidia": {
-     "sha256": "067771aee6af123a9ed0a9fe8b49e72be4f9bb8dee82d369529c6c0599d97c51",
-     "file": "quadrature-nvidia-0.1.0-dev.jar",
+     "sha256": "2bef0ad69838970399e9c74823fb00c3f96bc549c213edb7907ea9c5da7af81e",
+     "file": "quadrature-nvidia-0.1.0-dev.1.jar",
      "glob": "quadrature-nvidia/build/libs/quadrature-nvidia-[0-9]*[!sp].jar",
      "check": "build"
     }
@@ -128,23 +128,23 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "56eceb9383a841c1d9ebeb114aaa08ecbb05bde5",
+   "commit": "adf7a406d7a961fe77c4e1aa5795dc29169bfa7d",
    "artifacts": {
     "mod": {
-     "sha256": "e4fc3b25f765d733d66151ddacc5407df94de82d8c5c8253ce13d1344b49727b",
-     "file": "riven-0.1.0-dev.jar",
+     "sha256": "40764fe7d5aa1e68537a774e41fb98795fce61897a89ba13d553b09e55dfb3b3",
+     "file": "riven-0.1.0-dev.1.jar",
      "glob": "build/libs/riven-[0-9]*[!sp].jar",
      "check": "riven-build"
     },
     "dev": {
-     "sha256": "e2a85155c87852db85a91bbce662152b631ca084528800befdc5194948d99634",
-     "file": "riven-0.1.0-dev-mcp.jar",
+     "sha256": "b29073812c18a9b53c3b2fec3ba3c6085589c20ccc789e14b5a5c40d77ae57e4",
+     "file": "riven-0.1.0-dev.1-mcp.jar",
      "glob": "build/libs/riven-[0-9]*-mcp.jar",
      "check": "riven-build"
     },
     "sources": {
-     "sha256": "1260978b9a7bd7ec7ef2e4ce3fbef735d4c4a3d5178c40fd3cbddd69d91f3d18",
-     "file": "riven-0.1.0-dev-sources.jar",
+     "sha256": "098e752f6daed7048de146fcc4c8ea30e5a2292aff372cd28dfb80f68b995eec",
+     "file": "riven-0.1.0-dev.1-sources.jar",
      "glob": "build/libs/riven-[0-9]*-sources.jar",
      "check": "riven-build"
     }
