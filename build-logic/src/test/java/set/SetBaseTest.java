@@ -52,6 +52,7 @@ class SetBaseTest {
                 "dependencies { compileOnly set.jar('lib') }",
                 "tasks.register('where') { def f = set.jar('lib'); doLast { println 'lib=' + f.singleFile.name } }",
                 "tasks.register('digest') { def d = set.platformDigest; doLast { println 'digest=' + d } }",
+                "tasks.register('runtimeDigest') { def d = set.runtimePlatformDigest; doLast { println 'runtime=' + d } }",
                 "tasks.register('third') { def v = set.thirdVersion('mui'); def r = set.thirdEntry('mui').files.runtime; "
                         + "def m = set.third('mui'); doLast { println 'third=' + v + ' ' + r.take(4) + ' ' + m } }",
                 ""));
@@ -74,11 +75,16 @@ class SetBaseTest {
     }
 
     void writeSet(int java) throws IOException {
+        writeSet("\"java\": " + java);
+    }
+
+    /** The set with a platform section of the members given (JSON, without the braces). */
+    void writeSet(String platform) throws IOException {
         write(setDir.resolve("set.json"), "{\"schema\": 1, \"projects\": {\"lib\": {\"branch\": \"main\", \"commit\": \""
                 + "a".repeat(40) + "\", \"artifacts\": {\"mod\": {\"sha256\": \"" + digest + "\", \"file\": \"lib-1.jar\","
                 + " \"glob\": \"build/libs/lib-*.jar\", \"check\": \"build\"}}}}, \"third\": {\"mui\": {\"module\":"
                 + " \"com.example:mui:3.1.6\", \"files\": {\"runtime\": \"" + "b".repeat(64) + "\"}}}, \"holds\": {},"
-                + " \"platform\": {\"java\": " + java + "}, \"doctor\": {}}\n");
+                + " \"platform\": {" + platform + "}, \"doctor\": {}}\n");
     }
 
     GradleRunner runner(String... args) {
@@ -173,6 +179,40 @@ class SetBaseTest {
         String first = runner("digest").build().getOutput().replaceAll("(?s).*digest=([0-9a-f]{64}).*", "$1");
         assertEquals(64, first.length());
         assertEquals(first, runner("digest").build().getOutput().replaceAll("(?s).*digest=([0-9a-f]{64}).*", "$1"));
+    }
+
+    private String digestOf(String task, String key) {
+        return runner(task).build().getOutput().replaceAll("(?s).*" + key + "=([0-9a-f]{64}).*", "$1");
+    }
+
+    private static final String RUNTIME = "\"java\": 26, \"gradle\": {\"version\": \"9.8.1\"}, "
+            + "\"cleanroom\": {\"version\": \"0.7.14-alpha\"}, \"cleanroomgradle\": \"0.23.0\"";
+
+    @Test
+    void theRuntimeDigestChangesWithARuntimePlatformKey() throws IOException {
+        writeSet(RUNTIME);
+        String before = digestOf("runtimeDigest", "runtime");
+        assertEquals(64, before.length());
+        writeSet(RUNTIME.replace("0.23.0", "0.24.0"));
+        assertTrue(!before.equals(digestOf("runtimeDigest", "runtime")));
+        writeSet(RUNTIME.replace("9.8.1", "9.9.0"));
+        assertTrue(!before.equals(digestOf("runtimeDigest", "runtime")));
+        writeSet(RUNTIME + ", \"jdk\": {\"26\": {\"build\": \"26.0.2.1+1\"}}");
+        assertTrue(!before.equals(digestOf("runtimeDigest", "runtime")));
+    }
+
+    @Test
+    void theRuntimeDigestIgnoresTheLogicAndThePluginRepositories() throws IOException {
+        writeSet(RUNTIME);
+        String runtime = digestOf("runtimeDigest", "runtime");
+        String full = digestOf("digest", "digest");
+        writeSet(RUNTIME + ", \"logic\": \"" + "1".repeat(40) + "\"");
+        assertEquals(runtime, digestOf("runtimeDigest", "runtime"));
+        assertTrue(!full.equals(digestOf("digest", "digest")));
+        writeSet(RUNTIME + ", \"logic\": \"" + "2".repeat(40) + "\", \"plugin_repositories\": [\"https://a.invalid\"]");
+        assertEquals(runtime, digestOf("runtimeDigest", "runtime"));
+        writeSet(RUNTIME + ", \"plugin_repositories\": [\"https://b.invalid\"]");
+        assertEquals(runtime, digestOf("runtimeDigest", "runtime"));
     }
 
     @Test

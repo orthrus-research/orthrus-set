@@ -126,10 +126,32 @@ public class SetExtension {
         return mixinMappings;
     }
 
-    /** The SHA-256 of the platform section, with its keys sorted: one value that changes when any platform value does. */
+    /** Platform keys that are build inputs, not the runtime platform: the logic id and the plugin repositories. */
+    private static final java.util.Set<String> BUILD_ONLY_PLATFORM_KEYS = java.util.Set.of("logic", "plugin_repositories");
+
+    /**
+     * The SHA-256 of the whole platform section, with its keys sorted: one value that changes when any platform value
+     * does, including the logic id and the plugin repositories. A jar manifest wants getRuntimePlatformDigest instead.
+     */
     public String getPlatformDigest() {
+        return digest(set.platform());
+    }
+
+    /**
+     * The SHA-256 of the runtime platform: the platform section without the build-only keys ({@code logic} and
+     * {@code plugin_repositories}), so it keeps java, jdk, gradle, cleanroom, cleanroomgradle and any other runtime
+     * key. It does not change when the set moves only its logic or plugin repositories, which makes it the value to
+     * embed in a manifest ({@code set.runtimePlatformDigest}).
+     */
+    public String getRuntimePlatformDigest() {
+        Map<String, Object> runtime = new java.util.TreeMap<>(set.platform());
+        runtime.keySet().removeAll(BUILD_ONLY_PLATFORM_KEYS);
+        return digest(runtime);
+    }
+
+    private static String digest(Map<String, Object> platform) {
         StringBuilder canonical = new StringBuilder();
-        canonical(set.platform(), canonical);
+        canonical(platform, canonical);
         try {
             java.security.MessageDigest digest = java.security.MessageDigest.getInstance("SHA-256");
             StringBuilder hex = new StringBuilder();

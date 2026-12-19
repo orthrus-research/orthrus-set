@@ -269,7 +269,7 @@
   "plugin_repositories": [
    "https://maven.cleanroommc.com"
   ],
-  "logic": "6457420095d4cbcc8d95e9e332cc29ca6e1bdb39"
+  "logic": "820e8fd34d6af5ab8fb0e3291a1bf45b9fbf5c28"
  },
  "doctor": {
   "exempt": [
