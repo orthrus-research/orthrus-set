@@ -3,7 +3,7 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "28248762d2dcc4a66d4dc852c5114f66bec64726",
+   "commit": "7f1c361c2c14b890715f14c60f13d526ef7bbcd0",
    "artifacts": {
     "mod": {
      "sha256": "57029e027aab2c8abea3ca613e4129e1568c296276f7f2eb75a39432fcba6a4c",
@@ -60,7 +60,7 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "ac41f63c8d714d53d81cf20dfb9c55c2e9a63508",
+   "commit": "a6134521c0324ddbde3ff7d91bf413406d2f911a",
    "artifacts": {
     "mod": {
      "sha256": "9ec473ec0028a356ccc3b44f282d41706d0dd3a055ed3f538a536950bef4f4cd",
@@ -109,7 +109,7 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "d39d2bb7398ba2992b17957033863e5ce773f9dc",
+   "commit": "a705b841aab07f05ff256f071ca9ca3c634afc2f",
    "artifacts": {
     "mod": {
      "sha256": "4cb1d8658efb434c4a35d81cd7ad63c80a75d8122b30e1caf935b73aa5d5c887",
@@ -128,7 +128,7 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "30cf84c19cc45536a24c15d17ccacacb0bc609c2",
+   "commit": "56eceb9383a841c1d9ebeb114aaa08ecbb05bde5",
    "artifacts": {
     "mod": {
      "sha256": "e4fc3b25f765d733d66151ddacc5407df94de82d8c5c8253ce13d1344b49727b",
