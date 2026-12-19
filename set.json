@@ -3,12 +3,12 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "2503124fa91adebe7bec34f6281daff8e7b356f8",
+   "commit": "aaa37560b92ea8c4e6b5720b0910258066bf8e91",
    "artifacts": {
     "mod": {
      "sha256": "e9f25053f509b4e4a13fb557bf8630887b918774dd04bddedef00d2b47958de9",
      "file": "cubature-1.12.2-0.2.1.1.jar",
-     "glob": "build/libs/cubature-[0-9]*[!sp].jar",
+     "glob": "build/libs/cubature-[0-9]*[0-9].jar",
      "check": "cleanroom"
     },
     "sources": {
@@ -20,7 +20,7 @@
     "lab-observer": {
      "sha256": "4f95c691103b264e7442c368e0af810387bb106b1fe7e3a7cf8c7dbec86eb8d8",
      "file": "cubature-lab-1.12.2-0.2.1.1.jar",
-     "glob": "lab/build/libs/cubature-lab-[0-9]*[!sp].jar",
+     "glob": "lab/build/libs/cubature-lab-[0-9]*[0-9].jar",
      "check": "lab",
      "mod_id": "cubiclab"
     },
@@ -60,7 +60,7 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "4345cf8a184eed843ae67ea5db2d5ec6ea0b2235",
+   "commit": "7ada7f474f4b0074d5a21497c98ae44e57a49323",
    "artifacts": {
     "mod": {
      "sha256": "5231f536f911ace517b4e9877abd7a9b08d2ed669498ac9441139bfe82d3461b",
@@ -90,6 +90,12 @@
      "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
      "file": "orthlib-mixinkit-0.7.0-dev.1.jar",
      "glob": "mixinkit/build/libs/orthlib-mixinkit-[0-9]*[!sp].jar",
+     "check": "root"
+    },
+    "storage": {
+     "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+     "file": "orthlib-storage-0.7.0-dev.1.jar",
+     "glob": "storage/build/libs/orthlib-storage-[0-9]*[!sp].jar",
      "check": "root"
     },
     "cubature-adapter": {
