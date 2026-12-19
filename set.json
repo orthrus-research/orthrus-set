@@ -60,16 +60,16 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "a6134521c0324ddbde3ff7d91bf413406d2f911a",
+   "commit": "4227bcc21eeeeb05249d3272a2ad26c509692e97",
    "artifacts": {
     "mod": {
-     "sha256": "9ec473ec0028a356ccc3b44f282d41706d0dd3a055ed3f538a536950bef4f4cd",
+     "sha256": "33f24c12974a52b8b643d4041300cc8ed2d9e72b1ed6f298392a7a7eca545d1d",
      "file": "orthlib-0.7.0-dev.jar",
      "glob": "build/libs/orthlib-[0-9]*[!sp].jar",
      "check": "root"
     },
     "mcp": {
-     "sha256": "c893a0bad744f31594d3f4f0ef0bc79b81b6bca8a0165fbbc8ca54bbd7896db2",
+     "sha256": "99bd226123aceb31d4e4cc88ad5264c72908402547f28d2154f7b4295e47c748",
      "file": "orthlib-0.7.0-dev-mcp.jar",
      "glob": "build/libs/orthlib-[0-9]*-mcp.jar",
      "check": "root"
@@ -93,13 +93,13 @@
      "check": "root"
     },
     "cubature-adapter": {
-     "sha256": "ee74f3ae9f48b2b65ae6f4785060cd1b14935821c5b13c1ccd0dbc075efd4ab8",
+     "sha256": "f6551cfe7fa42891ab67b05311465db06f29b2422857b815bc79e511305345db",
      "file": "orthlib-cubature-0.7.0-dev.jar",
      "glob": "build/libs/orthlib-cubature-[0-9]*[!sp].jar",
      "check": "cubature"
     },
     "writer-probe": {
-     "sha256": "cc1c169cc5a6862773a285ea003b4988afe7d1f089e18d07b0536bdff2cb9068",
+     "sha256": "0e5bc8dd9a2067abf53683d6b368ed0402e3857b30848fdd4eac2c0c3df91e4b",
      "file": "orthlib-writer-probe-0.7.0-dev.jar",
      "glob": "build/libs/orthlib-writer-probe-[0-9]*[!sp].jar",
      "check": "probe"
