@@ -3,7 +3,7 @@
  "projects": {
   "cubature": {
    "branch": "main",
-   "commit": "a5280f32ffd2f1b4ec908d35dfab4547d776dfab",
+   "commit": "00a2f83b8a71d0ad6b5f227a1afd674bb36e421f",
    "artifacts": {
     "mod": {
      "sha256": "decfdcbc7478bfd1fb8369066261d618ad0facd056bd42abddce2ceca8b4aee8",
@@ -35,22 +35,22 @@
   },
   "gtceur": {
    "branch": "main",
-   "commit": "7332800a72dc7711ce8902c3233c68da891cea30",
+   "commit": "e30bbadfc93303ad434d272ce371135298726332",
    "artifacts": {
     "mod": {
-     "sha256": "381b4cbb4f75a784a208afd25bbcd9d2e2850682b034f145e200e9a9c67a12e8",
+     "sha256": "bb16e748e9eb78b293518db1dc28ba16a89f4b80e5684e524eaf72488badd50e",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2.jar",
      "glob": "build/libs/gtceu-reloaded-*-alpha.2.jar",
      "check": "build"
     },
     "mcp": {
-     "sha256": "20ef06b80c0dae636f2134863f9c89c733208aeb10f5726807459d06eca84a77",
+     "sha256": "a60648dca500a9b74ed677ae371b482cfd2344d97f6a547f83a03baefe8760b8",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2-mcp.jar",
      "glob": "build/libs/gtceu-reloaded-*-mcp.jar",
      "check": "build"
     },
     "sources": {
-     "sha256": "50d9a57948845254fca3f8adca437bbc9321fb618df7cccfc04a2b0249994ce7",
+     "sha256": "33dd7831edf1582181ab1c3c13926bfd0c4cbc77e1eba0fd2e7b83adf052c649",
      "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2-sources.jar",
      "glob": "build/libs/gtceu-reloaded-*-sources.jar",
      "check": "build"
@@ -60,7 +60,7 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "05ef489bed6d38a3517fd16aa4c1c9c7729bdd0a",
+   "commit": "7acebc00823bb30aecc98586ce356ad54dc7b6fa",
    "artifacts": {
     "mod": {
      "sha256": "594c12ce450f7dcbc4c44b3697d9c7ee55eadcba387b930b9cc881b0d6e1f3ad",
@@ -145,7 +145,7 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "1e98781e1dd57b106750ad09eafaac6d7e504b12",
+   "commit": "7a88ed43569676b7525e49d0b5cf7d3d0f4ee10a",
    "artifacts": {
     "mod": {
      "sha256": "cff6d6991985bb0432a8309adf686f8bf3ec4e0c88bf3a494e261fc6c19be236",
@@ -164,7 +164,7 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "805bdaca75f062473d01d329263dd3a95432b61f",
+   "commit": "6e50df0962873fb9fe241c377eb7ab5fca6e9a50",
    "artifacts": {
     "mod": {
      "sha256": "5ab58e2533234e20687db868da6a2f3dd16de5049ce029d39fb10a8eb20c58a1",
