@@ -35,7 +35,7 @@
   },
   "gtceur": {
    "branch": "main",
-   "commit": "3dd17230989d466c2ac29ed710f1cd8a8fb901bc",
+   "commit": "238031787901a2d20052337690713a0d9b5d577f",
    "artifacts": {
     "mod": {
      "sha256": "bb16e748e9eb78b293518db1dc28ba16a89f4b80e5684e524eaf72488badd50e",
@@ -60,7 +60,7 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "b979aeff6dc7fb90d81825eae3f33dfce027a133",
+   "commit": "cbb43ab4994176b3f1d678c3a983306f570ab587",
    "artifacts": {
     "mod": {
      "sha256": "594c12ce450f7dcbc4c44b3697d9c7ee55eadcba387b930b9cc881b0d6e1f3ad",
