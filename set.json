@@ -1,0 +1,393 @@
+{
+ "schema": 1,
+ "projects": {
+  "cubature": {
+   "branch": "main",
+   "commit": "a5280f32ffd2f1b4ec908d35dfab4547d776dfab",
+   "artifacts": {
+    "mod": {
+     "sha256": "decfdcbc7478bfd1fb8369066261d618ad0facd056bd42abddce2ceca8b4aee8",
+     "file": "cubature-1.12.2-0.2.1.1.jar",
+     "glob": "build/libs/cubature-[0-9]*[0-9].jar",
+     "check": "cleanroom"
+    },
+    "sources": {
+     "sha256": "315cda59ffceeed00ba31e5c66af31ec0b2f61458ef85e67bf055c48a3aaaf74",
+     "file": "cubature-1.12.2-0.2.1.1-sources.jar",
+     "glob": "build/libs/cubature-[0-9]*-sources.jar",
+     "check": "cleanroom"
+    },
+    "lab-observer": {
+     "sha256": "8c3f0ca1172679306be1e9151d6b57a4597c787cf0b3248c5890611119eeb1ff",
+     "file": "cubature-lab-1.12.2-0.2.1.1.jar",
+     "glob": "lab/build/libs/cubature-lab-[0-9]*[0-9].jar",
+     "check": "lab",
+     "mod_id": "cubiclab"
+    },
+    "dev-release": {
+     "sha256": "15904f3ae1a6cd559baa13c3a152f10a39a28600a75fecddb26f065c86c97063",
+     "file": "cubature-1.12.2-0.2.1.1-DEV.jar",
+     "glob": "build/libs/cubature-[0-9]*-DEV.jar",
+     "check": "dev-release"
+    }
+   },
+   "url": "https://github.com/orthrus-research/Cubature.git"
+  },
+  "gtceur": {
+   "branch": "main",
+   "commit": "7332800a72dc7711ce8902c3233c68da891cea30",
+   "artifacts": {
+    "mod": {
+     "sha256": "381b4cbb4f75a784a208afd25bbcd9d2e2850682b034f145e200e9a9c67a12e8",
+     "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2.jar",
+     "glob": "build/libs/gtceu-reloaded-*-alpha.2.jar",
+     "check": "build"
+    },
+    "mcp": {
+     "sha256": "20ef06b80c0dae636f2134863f9c89c733208aeb10f5726807459d06eca84a77",
+     "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2-mcp.jar",
+     "glob": "build/libs/gtceu-reloaded-*-mcp.jar",
+     "check": "build"
+    },
+    "sources": {
+     "sha256": "50d9a57948845254fca3f8adca437bbc9321fb618df7cccfc04a2b0249994ce7",
+     "file": "gtceu-reloaded-3.0.0-reloaded.1-alpha.2-sources.jar",
+     "glob": "build/libs/gtceu-reloaded-*-sources.jar",
+     "check": "build"
+    }
+   },
+   "url": "https://github.com/orthrus-research/GTCEu-Reloaded.git"
+  },
+  "orthlib": {
+   "branch": "main",
+   "commit": "05ef489bed6d38a3517fd16aa4c1c9c7729bdd0a",
+   "artifacts": {
+    "mod": {
+     "sha256": "594c12ce450f7dcbc4c44b3697d9c7ee55eadcba387b930b9cc881b0d6e1f3ad",
+     "file": "orthlib-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-[0-9]*[!sp].jar",
+     "check": "root"
+    },
+    "mcp": {
+     "sha256": "5f4b700ab1d559e4db9f5923c826953a4e52d98d930962fc06b51805b75af794",
+     "file": "orthlib-0.7.1-dev-mcp.jar",
+     "glob": "build/libs/orthlib-[0-9]*-mcp.jar",
+     "check": "root"
+    },
+    "sources": {
+     "sha256": "799316fdc67951a0ae63f5fcb18b4bdae0b7fc08857a7a263012af0f0989a7bb",
+     "file": "orthlib-0.7.1-dev-sources.jar",
+     "glob": "build/libs/orthlib-[0-9]*-sources.jar",
+     "check": "root"
+    },
+    "pom": {
+     "sha256": "228ff808972b30c2d897d3cfe7179b6271611a4d4de29760c574b762ff1eea47",
+     "file": "pom-default.xml",
+     "glob": "build/publication/pom/pom-default.xml",
+     "check": "root"
+    },
+    "mixinkit": {
+     "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
+     "file": "orthlib-mixinkit-0.7.1-dev.jar",
+     "glob": "mixinkit/build/libs/orthlib-mixinkit-[0-9]*[!sp].jar",
+     "check": "root"
+    },
+    "storage": {
+     "sha256": "3abce3668b0e60d2fbae02a7063253e3cbcf92528224e673bd1eba35ff91287a",
+     "file": "orthlib-storage-0.7.1-dev.jar",
+     "glob": "storage/build/libs/orthlib-storage-[0-9]*[!sp].jar",
+     "check": "root"
+    },
+    "challenge-example": {
+     "sha256": "18c616f2417034d7d9f1d41bf0a3a3a668b8de2fc60b5671a8f9fd010913014b",
+     "file": "orthlib-challenge-example-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-challenge-example-[0-9]*[!sp].jar",
+     "check": "root"
+    },
+    "cubature-adapter": {
+     "sha256": "47c7f56741136e27546ebe0633f5cff46d12697780746356d18b27255cae7423",
+     "file": "orthlib-cubature-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-cubature-[0-9]*[!sp].jar",
+     "check": "cubature"
+    },
+    "writer-probe": {
+     "sha256": "f2b5fe455c5897a30436560a4510bc6ffb2f0eab01d8a7d5e97301c28dc803d1",
+     "file": "orthlib-writer-probe-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-writer-probe-[0-9]*[!sp].jar",
+     "check": "probe"
+    },
+    "platform-probe": {
+     "sha256": "9501a325af7048a6b2f09916f49fbc2c1f8bf5910150cebd4c5971b58c0936f8",
+     "file": "orthlib-platform-probe-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-platform-probe-[0-9]*[!sp].jar",
+     "check": "world-probe"
+    },
+    "world-probe": {
+     "sha256": "74cb351a516e0b8f11e71de190b7e6da62aafab695e8e13bb1972c7fab70d4f4",
+     "file": "orthlib-world-probe-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-world-probe-[0-9]*[!sp].jar",
+     "check": "world-probe"
+    },
+    "challenge-probe": {
+     "sha256": "db42a009fc20d8414b2cf8941143fda4af97f0ee6edcfe6bb433a00871d17b15",
+     "file": "orthlib-challenge-probe-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-challenge-probe-[0-9]*[!sp].jar",
+     "check": "challenge-probe"
+    },
+    "updates-probe": {
+     "sha256": "f4d38888ceebb310713d4944af5ecc559e27ff980455432e8040f68eac58465b",
+     "file": "orthlib-updates-probe-0.7.1-dev.jar",
+     "glob": "build/libs/orthlib-updates-probe-[0-9]*[!sp].jar",
+     "check": "updates-probe"
+    }
+   },
+   "url": "https://github.com/orthrus-research/OrthLib.git"
+  },
+  "quadrature": {
+   "branch": "main",
+   "commit": "1e98781e1dd57b106750ad09eafaac6d7e504b12",
+   "artifacts": {
+    "mod": {
+     "sha256": "cff6d6991985bb0432a8309adf686f8bf3ec4e0c88bf3a494e261fc6c19be236",
+     "file": "quadrature-0.1.0-dev.1.jar",
+     "glob": "build/libs/quadrature-[0-9]*[!sp].jar",
+     "check": "build"
+    },
+    "nvidia": {
+     "sha256": "2bef0ad69838970399e9c74823fb00c3f96bc549c213edb7907ea9c5da7af81e",
+     "file": "quadrature-nvidia-0.1.0-dev.1.jar",
+     "glob": "quadrature-nvidia/build/libs/quadrature-nvidia-[0-9]*[!sp].jar",
+     "check": "build"
+    }
+   },
+   "url": "https://github.com/orthrus-research/Quadrature.git"
+  },
+  "riven": {
+   "branch": "main",
+   "commit": "805bdaca75f062473d01d329263dd3a95432b61f",
+   "artifacts": {
+    "mod": {
+     "sha256": "5ab58e2533234e20687db868da6a2f3dd16de5049ce029d39fb10a8eb20c58a1",
+     "file": "riven-0.1.0-dev.1.jar",
+     "glob": "build/libs/riven-[0-9]*[!sp].jar",
+     "check": "riven-build"
+    },
+    "dev": {
+     "sha256": "38fbd12dac9d4ffd127e73ac7ad7703385f25d65daf775c6a7fa234a450488b7",
+     "file": "riven-0.1.0-dev.1-mcp.jar",
+     "glob": "build/libs/riven-[0-9]*-mcp.jar",
+     "check": "riven-build"
+    },
+    "sources": {
+     "sha256": "59f87ade74c8b2782289677d8dae597f43191d97fd621fd1fab9a2ccb23b784c",
+     "file": "riven-0.1.0-dev.1-sources.jar",
+     "glob": "build/libs/riven-[0-9]*-sources.jar",
+     "check": "riven-build"
+    }
+   },
+   "url": "https://github.com/orthrus-research/Riven.git"
+  }
+ },
+ "third": {
+  "codechickenlib": {
+   "module": "maven.modrinth:KphJPRlN:CBqIvJQ2",
+   "repository": "https://api.modrinth.com/maven",
+   "files": {
+    "runtime": "bd27374119e728569d6b8e7f493db70869cf8f915f10089b421df76b6a349b34"
+   },
+   "licence": "LGPL-2.1-only",
+   "mod_id": "codechickenlib"
+  },
+  "fugue": {
+   "module": "maven.modrinth:vylTACsh:ijk8Zy92",
+   "repository": "https://api.modrinth.com/maven",
+   "files": {
+    "runtime": "002bc5dd1e9ba954e8eb6bd14a85a6dc32525ae90c2613aa577c67067c820af3"
+   },
+   "licence": "GPL-3.0-or-later",
+   "mod_id": "fugue"
+  },
+  "gson": {
+   "module": "com.google.code.gson:gson:2.14.0",
+   "repository": "https://repo1.maven.org/maven2",
+   "files": {
+    "runtime": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f"
+   },
+   "licence": "Apache-2.0"
+  },
+  "modularui": {
+   "module": "com.cleanroommc:modularui:3.1.6",
+   "repository": "https://maven.cleanroommc.com",
+   "files": {
+    "dev": "d9cb400fa2e57ae527adbb91180549f756cc3bcf3d23dcc51064cb1d8d3c5398",
+    "runtime": "4c16829c70b322aab735e73f53608fcabbf1d14956d5365c0c2b911c4d4dca54"
+   },
+   "licence": "LGPL-3.0",
+   "mod_id": "modularui"
+  },
+  "scalar": {
+   "file": "scalar-legacy-1.0.1.jar",
+   "sha256": "350d1c378f3b0ac8e7b3df0432482bbb5341c79d07df843c747be1d5fdc23cfe",
+   "source": "https://www.curseforge.com/minecraft/mc-mods/scalar-legacy/files/6842491",
+   "licence": "LGPL-2.1",
+   "mod_id": "scalar"
+  },
+  "wbdrive": {
+   "file": "wbdrive-0.3.0.jar",
+   "sha256": "649738390c0b80a321a78da5a4515e4a97cc41d0b38076b401b8faacea37e233",
+   "source": "https://github.com/orthrus-research/WorkbenchReloaded/tree/7cdb3d3/mods/drive-agent, rebuilt byte for byte from that tree",
+   "licence": "Apache-2.0",
+   "mod_id": "wbdrive"
+  }
+ },
+ "platform": {
+  "java": 26,
+  "jdk": {
+   "26": {
+    "build": "26.0.2.1+1",
+    "linux": {
+     "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_x64_linux_hotspot_26.0.2.1_1.tar.gz",
+     "sha256": "451c12e68747bcfa2fb5a2c16b00483fedb9fa6d77bc962d30957f76ac17044d"
+    },
+    "windows": {
+     "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_x64_windows_hotspot_26.0.2.1_1.zip",
+     "sha256": "cf914bf4cc6bf9cedcabec216165bafd10331c5b4d4f2e424b55f6a2e68a1cf5"
+    }
+   },
+   "17": {
+    "build": "17.0.21.1+2",
+    "linux": {
+     "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+     "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+    },
+    "windows": {
+     "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+     "sha256": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87"
+    }
+   },
+   "8": {
+    "build": "8u512-b09",
+    "linux": {
+     "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_linux_hotspot_8u512b09.tar.gz",
+     "sha256": "fb3bfa869012419b562bb4235d0d83ec4f8c1dda62ae432ba20c6c3a7e43f7e4"
+    },
+    "windows": {
+     "url": "https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip",
+     "sha256": "20f248ddd600f900cd9b235d50d54cdb27e7b750f140d381176a7612c53663cd"
+    }
+   }
+  },
+  "gradle": {
+   "version": "9.8.1",
+   "url": "https://services.gradle.org/distributions/gradle-9.8.1-bin.zip",
+   "sha256": "dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f"
+  },
+  "cleanroom": {
+   "version": "0.7.14-alpha",
+   "lwjgl": "3.4.3",
+   "installer": {
+    "url": "https://github.com/CleanroomMC/Cleanroom/releases/download/0.7.14-alpha/cleanroom-0.7.14-alpha-installer.jar",
+    "file": "cleanroom-0.7.14-alpha-installer.jar",
+    "sha256": "03e0e55217271c90792762ab4acf94f123a0a20b60a3d13932e035d40ed4daca"
+   },
+   "universal": {
+    "url": "https://github.com/CleanroomMC/Cleanroom/releases/download/0.7.14-alpha/cleanroom-0.7.14-alpha-universal.jar",
+    "file": "cleanroom-0.7.14-alpha-universal.jar",
+    "sha256": "501971a551194469da102e43202d454cb80de954efd3f2915f37f43eb28c591d"
+   },
+   "prism": {
+    "url": "https://github.com/CleanroomMC/Cleanroom/releases/download/0.7.14-alpha/cleanroom-0.7.14-alpha.zip",
+    "file": "cleanroom-0.7.14-alpha.zip",
+    "sha256": "117705e59789c9a173c73787adbdc50ff8a16c579f13a95e5cceba4f67525f04"
+   }
+  },
+  "cleanroomgradle": "0.23.0",
+  "plugin_repositories": [
+   "https://maven.cleanroommc.com"
+  ],
+  "logic": "820e8fd34d6af5ab8fb0e3291a1bf45b9fbf5c28"
+ },
+ "doctor": {
+  "exempt": [
+   "evidence/**",
+   {
+    "project": "orthlib",
+    "path": "docs/acceptance/**",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/program-resources.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/provenance/**",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/render-interface.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/rendering-seams.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/world-native-validation.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "docs/world-next-bundle.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "verification/mesh/consumer-inputs.json",
+    "reason": "recorded evidence, not a live pin: the inputs and audits of the commits inspected on 2026-11-06 and 07",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "verification/r3/*-inputs.json",
+    "reason": "recorded evidence, not a live pin: the inputs and audits of the commits inspected on 2026-11-06 and 07",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "orthlib",
+    "path": "verification/rendering/r3-*.json",
+    "reason": "recorded evidence, not a live pin: the inputs and audits of the commits inspected on 2026-11-06 and 07",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "quadrature",
+    "path": "docs/PROVENANCE.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "riven",
+    "path": "CHANGELOG.md",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   },
+   {
+    "project": "riven",
+    "path": "docs/qualification/**",
+    "reason": "historical and provenance records that cite the commits inspected or built at the time, and the doctor's own code, tests and changelog naming what it looks for; none is a live pin",
+    "since": "2026-11-24"
+   }
+  ]
+ }
+}
