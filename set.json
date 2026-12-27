@@ -35,7 +35,7 @@
   },
   "gtceur": {
    "branch": "main",
-   "commit": "238031787901a2d20052337690713a0d9b5d577f",
+   "commit": "1f376075e16138afb8dc17cb19ca9c8a138c4465",
    "artifacts": {
     "mod": {
      "sha256": "bb16e748e9eb78b293518db1dc28ba16a89f4b80e5684e524eaf72488badd50e",
@@ -60,83 +60,83 @@
   },
   "orthlib": {
    "branch": "main",
-   "commit": "2b96a277eef9dbc8f54f46aed7bdec83bb50b428",
+   "commit": "123058d2bbf0df25d85566c59d52ca97c9acdad6",
    "artifacts": {
     "mod": {
-     "sha256": "594c12ce450f7dcbc4c44b3697d9c7ee55eadcba387b930b9cc881b0d6e1f3ad",
-     "file": "orthlib-0.7.1-dev.jar",
+     "sha256": "aedc5585788e70b8b84a052bdb300c8310068f8cb64ddb594f8b60a1c244caa5",
+     "file": "orthlib-0.7.1.jar",
      "glob": "build/libs/orthlib-[0-9]*[!sp].jar",
      "check": "root"
     },
     "mcp": {
-     "sha256": "5f4b700ab1d559e4db9f5923c826953a4e52d98d930962fc06b51805b75af794",
-     "file": "orthlib-0.7.1-dev-mcp.jar",
+     "sha256": "a203d4888f982680bb60b3a0a42613cd9cace0e4962eff692f3894df0fbf6c92",
+     "file": "orthlib-0.7.1-mcp.jar",
      "glob": "build/libs/orthlib-[0-9]*-mcp.jar",
      "check": "root"
     },
     "sources": {
-     "sha256": "799316fdc67951a0ae63f5fcb18b4bdae0b7fc08857a7a263012af0f0989a7bb",
-     "file": "orthlib-0.7.1-dev-sources.jar",
+     "sha256": "57e45a46ba68f95481314871bde628850141ed6fca13da00935e853eed6cec41",
+     "file": "orthlib-0.7.1-sources.jar",
      "glob": "build/libs/orthlib-[0-9]*-sources.jar",
      "check": "root"
     },
     "pom": {
-     "sha256": "228ff808972b30c2d897d3cfe7179b6271611a4d4de29760c574b762ff1eea47",
+     "sha256": "1572d18db510fb6b1bd3d742be2cbac406af3a21ee89073e1a66b428fb7c25e2",
      "file": "pom-default.xml",
      "glob": "build/publication/pom/pom-default.xml",
      "check": "root"
     },
     "mixinkit": {
      "sha256": "f935979ea117b0cc434fd30e2ace425cbc6ef873959c3e02fbc09f442a99a565",
-     "file": "orthlib-mixinkit-0.7.1-dev.jar",
+     "file": "orthlib-mixinkit-0.7.1.jar",
      "glob": "mixinkit/build/libs/orthlib-mixinkit-[0-9]*[!sp].jar",
      "check": "root"
     },
     "storage": {
      "sha256": "3abce3668b0e60d2fbae02a7063253e3cbcf92528224e673bd1eba35ff91287a",
-     "file": "orthlib-storage-0.7.1-dev.jar",
+     "file": "orthlib-storage-0.7.1.jar",
      "glob": "storage/build/libs/orthlib-storage-[0-9]*[!sp].jar",
      "check": "root"
     },
     "challenge-example": {
-     "sha256": "18c616f2417034d7d9f1d41bf0a3a3a668b8de2fc60b5671a8f9fd010913014b",
-     "file": "orthlib-challenge-example-0.7.1-dev.jar",
+     "sha256": "9e1bf6b852873695f205a5aab1cc9148c5531cdec07867919126f20cf14505ec",
+     "file": "orthlib-challenge-example-0.7.1.jar",
      "glob": "build/libs/orthlib-challenge-example-[0-9]*[!sp].jar",
      "check": "root"
     },
     "cubature-adapter": {
-     "sha256": "47c7f56741136e27546ebe0633f5cff46d12697780746356d18b27255cae7423",
-     "file": "orthlib-cubature-0.7.1-dev.jar",
+     "sha256": "48a6f12d33fee0a9780906ac4cc0394cc90169989d5b2c661c30ac3aab06a50e",
+     "file": "orthlib-cubature-0.7.1.jar",
      "glob": "build/libs/orthlib-cubature-[0-9]*[!sp].jar",
      "check": "cubature"
     },
     "writer-probe": {
-     "sha256": "f2b5fe455c5897a30436560a4510bc6ffb2f0eab01d8a7d5e97301c28dc803d1",
-     "file": "orthlib-writer-probe-0.7.1-dev.jar",
+     "sha256": "26a4afa7310dca8f3294801a9c8df82a272bbb6f59b4dd3fa4cf6afd94586879",
+     "file": "orthlib-writer-probe-0.7.1.jar",
      "glob": "build/libs/orthlib-writer-probe-[0-9]*[!sp].jar",
      "check": "probe"
     },
     "platform-probe": {
-     "sha256": "9501a325af7048a6b2f09916f49fbc2c1f8bf5910150cebd4c5971b58c0936f8",
-     "file": "orthlib-platform-probe-0.7.1-dev.jar",
+     "sha256": "cd3c5acabc303579e1a8861ea91632ff74d7ef6f6848ea893fdf23e90bf23a76",
+     "file": "orthlib-platform-probe-0.7.1.jar",
      "glob": "build/libs/orthlib-platform-probe-[0-9]*[!sp].jar",
      "check": "world-probe"
     },
     "world-probe": {
-     "sha256": "74cb351a516e0b8f11e71de190b7e6da62aafab695e8e13bb1972c7fab70d4f4",
-     "file": "orthlib-world-probe-0.7.1-dev.jar",
+     "sha256": "a808f5aae7798e50c0b58ef98120c0de23d9c120951da312ed4800e7d31b5c66",
+     "file": "orthlib-world-probe-0.7.1.jar",
      "glob": "build/libs/orthlib-world-probe-[0-9]*[!sp].jar",
      "check": "world-probe"
     },
     "challenge-probe": {
-     "sha256": "db42a009fc20d8414b2cf8941143fda4af97f0ee6edcfe6bb433a00871d17b15",
-     "file": "orthlib-challenge-probe-0.7.1-dev.jar",
+     "sha256": "b2de8a7fc764a39a3279dfaed9f125283be5c926b8e950cd8f7385a9c6590a4f",
+     "file": "orthlib-challenge-probe-0.7.1.jar",
      "glob": "build/libs/orthlib-challenge-probe-[0-9]*[!sp].jar",
      "check": "challenge-probe"
     },
     "updates-probe": {
-     "sha256": "f4d38888ceebb310713d4944af5ecc559e27ff980455432e8040f68eac58465b",
-     "file": "orthlib-updates-probe-0.7.1-dev.jar",
+     "sha256": "b693bd7e7809cddcb6bfc34bb84a7a563e43fb148c48c58021b6f8485a131527",
+     "file": "orthlib-updates-probe-0.7.1.jar",
      "glob": "build/libs/orthlib-updates-probe-[0-9]*[!sp].jar",
      "check": "updates-probe"
     }
@@ -145,7 +145,7 @@
   },
   "quadrature": {
    "branch": "main",
-   "commit": "353e626e27dfe345b2059779f0f19e8648a81e5b",
+   "commit": "9edc819cd13aa0df87aef62b89dc3c88cc11043b",
    "artifacts": {
     "mod": {
      "sha256": "cff6d6991985bb0432a8309adf686f8bf3ec4e0c88bf3a494e261fc6c19be236",
@@ -164,7 +164,7 @@
   },
   "riven": {
    "branch": "main",
-   "commit": "4cb0cd4f1b77069b0dc874326a7355a8dc665eec",
+   "commit": "e6674f673f7e72742ae1e314ad90405015e78d4b",
    "artifacts": {
     "mod": {
      "sha256": "5ab58e2533234e20687db868da6a2f3dd16de5049ce029d39fb10a8eb20c58a1",
